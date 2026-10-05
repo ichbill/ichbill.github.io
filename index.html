@@ -1,56 +1,350 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zhenghao Zhao</title>
-<link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zhenghao Zhao</title>
+    <meta name="description" content="Research on data selection, synthetic data, dataset distillation, and efficient foundation model training across language, vision, and multimodal models.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { line-height: 1.6; color: #263449; background: #f3f5f8; }
+        a { color: #145e9e; }
+        a:focus-visible, summary:focus-visible { outline: 3px solid #be7800; outline-offset: 4px; }
+        h1, h2, h3 { line-height: 1.25; }
+        h2 { margin: 0 0 20px; font-size: 1.65rem; color: #18334e; }
+        h3 { font-size: 1.08rem; }
+        section { width: calc(100% - 48px); max-width: 1080px; padding: 32px; margin: 24px auto; scroll-margin-top: 24px; }
+        .skip-link { position: absolute; top: 8px; left: 8px; transform: translateY(-180%); background: white; padding: 8px 16px; z-index: 2; }
+        .skip-link:focus { transform: none; }
+        .hero { background: #18334e; padding: 36px 24px 28px; }
+        .hero-inner { max-width: 1080px; margin: auto; }
+        .hero h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 2.8rem); }
+        .research-identity { font-size: clamp(1.2rem, 3vw, 1.65rem); font-weight: 600; margin: 0 0 12px; }
+        .hero-methods { margin: 0 0 5px; color: #fff; }
+        .hero-domains { margin: 0; color: #c5d6e7; font-size: .95rem; }
+        .hero nav { margin-top: 24px; padding-top: 18px; border-top: 1px solid #476079; }
+        .hero nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 24px; margin: 0; }
+        .hero nav li { margin: 0; }
+        .hero nav a { color: #fff; }
+        .recruiting { margin: 20px 0 0; padding: 14px 18px; border-left: 4px solid #b91c1c; background: #edf5fc; color: #b91c1c; }
+        .bio-content { padding: 0; }
+        .bio-content p:first-of-type { margin-top: 0; }
+        .bio-photo { width: 190px; margin: 0 0 20px 28px; }
+        .profile-links { clear: both; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #dce4ec; }
+        .archive-button { display: inline-block; margin-top: 24px; padding: 10px 18px; border: 1px solid #145e9e; border-radius: 6px; font-weight: 600; }
+        .experience { align-items: flex-start; gap: 24px; margin: 24px 0; }
+        .experience:last-child { margin-bottom: 0; }
+        .experience .exp-logo { min-width: 110px; max-width: 110px; margin: 6px 0 0; }
+        .experience-info { min-width: 0; }
+        .experience-info h3 { margin: 0 0 12px; }
+        .experience-info p { margin: 8px 0; }
+        .experience-info p:last-child { font-size: .85rem; color: #50657a; }
+        .news-container { height: auto; max-height: 300px; overflow-y: auto; padding: 18px; border-color: #dce4ec; border-radius: 6px; }
+        .news-item { gap: 16px; margin-bottom: 14px; line-height: 1.5; }
+        .date { min-width: 72px; margin: 0; font-size: .85rem; color: #50657a; }
+        #publication-archive summary { cursor: pointer; font-weight: 600; color: #145e9e; padding: 10px 0; }
+        .publications-container { height: auto; overflow: visible; padding: 0; border: 0; }
+        .publication { align-items: flex-start; margin: 0; padding: 24px 0; border-bottom: 1px solid #dce4ec; }
+        .publication:last-child { border-bottom: 0; }
+        .publication img { width: 140px; height: auto; margin: 4px 24px 0 0; }
+        .publication-info { min-width: 0; }
+        .publication-info h3 { margin: 0 0 12px; }
+        .publication-info p { font-size: .9rem; margin: 6px 0; }
+        #selected-publications .publication-info h3 { font-weight: 400; margin: 0 0 6px; }
+        #selected-publications .publication-info p { margin: 3px 0; }
+        #selected-publications .publication-authors { font-style: italic; }
+        #selected-publications .publication-venue { color: #0f766e; font-weight: 400; }
+        #selected-publications .publication-venue strong { font-weight: 700; }
+        #experience .experience { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: start; gap: 24px; }
+        #experience .exp-logo {
+            width: 100%;
+            min-width: 0;
+            max-width: none;
+            height: 88px;
+            margin: 0;
+            padding: 12px;
+            border: 1px solid #e4eaf0;
+            border-radius: 8px;
+            background: #fff;
+        }
+        #experience .exp-logo img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; object-position: center; }
+        #selected-publications .publication { display: grid; grid-template-columns: clamp(180px, 22vw, 220px) minmax(0, 1fr); align-items: center; gap: 24px; padding: 12px 0; }
+        #selected-publications .publication img {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            margin: 0;
+            padding: 8px;
+            object-fit: contain;
+            object-position: center;
+            border: 1px solid #e4eaf0;
+            border-radius: 8px;
+            background: #fff;
+        }
+        @media (max-width: 760px) {
+            #experience .experience { grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
+            #experience .exp-logo { height: 68px; padding: 8px; }
+            #selected-publications .publication { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            #selected-publications .publication img { width: min(100%, 340px); justify-self: center; }
+        }
+        @media (max-width: 400px) {
+            #experience .experience { grid-template-columns: minmax(0, 1fr); }
+            #experience .exp-logo { width: 112px; height: 76px; }
+        }
+        #selected-publications .publications-container {
+            height: 900px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-gutter: stable;
+            scrollbar-color: #58768f #f3f5f8;
+            padding: 0 16px;
+            border: 1px solid #dce4ec;
+            border-radius: 8px;
+        }
+        #selected-publications .publications-container:focus-visible { outline: 3px solid #be7800; outline-offset: 4px; }
+        .service-list { padding-left: 20px; margin-bottom: 0; }
+        .service-list li { margin: 10px 0; }
+        footer { background: #18334e; font-size: .85rem; }
+        @media (max-width: 600px) {
+            section { width: calc(100% - 24px); padding: 22px; margin: 16px auto; }
+            .hero { padding: 28px 18px 22px; }
+            .hero nav ul { gap: 8px 18px; font-size: .9rem; }
+            .bio-photo { float: none; display: block; width: 150px; margin: 0 auto 22px; }
+            .experience { gap: 16px; }
+            .experience .exp-logo { min-width: 64px; max-width: 64px; }
+            .news-item { display: block; }
+            .news-item .date { display: block; margin-bottom: 4px; }
+            .publication { display: block; }
+            .publication img { width: 160px; margin: 0 0 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
 </head>
 <body>
-<header>
-    <h1>Zhenghao Zhao</h1>
-    <!-- <div class="header-contact">
-        <p><a href="mailto:ichbill27@gmail.com">Email: ichbill27@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/zhenghao-zhao-90ab26172/">LinkedIn</a></p>
-        <p><a href="https://github.com/ichbill">GitHub: ichbill</a></p>
-        <p><a href="https://scholar.google.com/citations?user=4T76IkgAAAAJ&hl=en">Google Scholar</a></p>
-        <p><a href="https://drive.google.com/file/d/16Iq0u4otExQfLnfyxDfqj9LR7pM0l0im/view?usp=sharing">Resume</a></p>
-    </div> -->
-    <!-- <nav>
-        <ul>
-            <li><a href="#bio">Bio</a></li>
-            <li><a href="#news">News</a></li>
-            <li><a href="#publications">Publications</a></li>
-        </ul>
-    </nav> -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="hero" id="home">
+    <div class="hero-inner">
+        <h1>Zhenghao Zhao</h1>
+        <!-- <p class="research-identity">Data Efficient Foundation Model Training</p>
+        <p class="hero-methods">Data Selection &middot; Synthetic Data &middot; Dataset Distillation &middot; Continual Training</p>
+        <p class="hero-domains">Language &middot; Vision &middot; Multimodal &middot; Embodied AI</p> -->
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="mailto:ichbill27@gmail.com">Email</a></li>
+                <li><a href="https://scholar.google.com/citations?user=4T76IkgAAAAJ&amp;hl=en">Google Scholar</a></li>
+                <li><a href="https://www.linkedin.com/in/zzhao27/">LinkedIn</a></li>
+                <li><a href="https://github.com/ichbill">GitHub</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="assets/Resume_Zhenghao_Zhao.pdf">CV</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>
 
-<section id="bio">
-    <h2>Bio</h2>
+<main id="main-content">
+<section id="bio" aria-labelledby="bio-title">
+    <h2 id="bio-title">Bio</h2>
     <div class="bio-content">
-        <img src="assets/ZhenghaoZhao_1.jpeg" alt="My Photo" class="bio-photo">
-        <p>I am currently a Ph.D. candidate in Computer Science at the <strong>University of Illinois Chicago (UIC)</strong> guided by Prof. <a href="https://tomyan555.github.io">Yan Yan</a>. </p>
-        <!-- <p>My research focuses on advancing <u>Efficient AI</u>, with interests in <u>dataset distillation</u> and <u>large-scale model training</u>. My work explores both algorithmic and systems-level approaches to improving training efficiency. I have published on dataset distillation in <i>CVPR</i>, <i>ICCV</i>, <i>ECCV</i>, and <i>NeurIPS</i>, covering topics on long-tailed dataset distillation, generative dataset distillation, and dataset quantization. </p> -->
-        <p>My research focuses on <u>data-efficient machine learning</u>, with interests in <u>dataset distillation</u>, <u>data selection</u>, and <u>synthetic data generation</u>. My work has been published in top-tier conferences such as <i>CVPR</i>, <i>ICCV</i>, <i>ECCV</i>, and <i>NeurIPS</i>, covering topics like dataset distillation for image and multimodal datasets, synthetic dataset generation, and algorithm for data selection.</p>
+        <img src="assets/ZhenghaoZhao_1.jpeg" alt="Portrait of Zhenghao Zhao" class="bio-photo">
+        <p>I am a Ph.D. candidate in Computer Science at the <strong>University of Illinois Chicago</strong>, advised by Prof. <a href="https://tomyan555.github.io">Yan Yan</a>. My research focuses on <strong>data efficient foundation model training</strong>. I develop methods for selecting, synthesizing, and distilling training data to improve model capabilities while reducing data and compute requirements.</p>
+        <p>My work spans large language models, multimodal foundation models, and computer vision, with growing applications to embodied AI. More broadly, I am interested in understanding what data foundation models need, how that data should be constructed and organized, and how models can learn from it efficiently at scale.</p>
+        <p>I have also worked on foundation model distillation at <strong>Amazon</strong> and large-scale distributed training at <strong>Argonne National Laboratory</strong>, connecting data-centric algorithms with large-scale model training.</p>
+        <p>Before my Ph.D., I received my M.S. in Computer Science from the Illinois Institute of Technology and a B.S. in Computer Science and Engineering from Nanjing University of Post and Telecommunications.</p>
+        <!-- <p class="profile-links">
+            <a href="assets/Resume_Zhenghao_Zhao.pdf">Resume</a>
+            <a href="https://drive.google.com/file/d/1-5PJpuJKdc0N9kFyMSsABt_nGLzjifuC/view?usp=sharing">Full CV</a>
+            <a href="https://scholar.google.com/citations?user=4T76IkgAAAAJ&amp;hl=en">Google Scholar</a>
+            <a href="https://github.com/ichbill">GitHub</a>
+            <a href="https://www.linkedin.com/in/zzhao27/">LinkedIn</a>
+            <a href="mailto:ichbill27@gmail.com">Email</a>
+        </p> -->
+    </div>
+    <p class="recruiting">I am seeking <strong>Research Scientist opportunities starting in 2027</strong>.</p>
+</section>
 
-        <p>I interned at <i>Amazon</i> in 2026, where I research on agglomerative models, multi-teacher knowledge distillation and multi-task representation learning. I interned at <i>Argonne National Laboratory</i> in 2023 and 2025, where I investigate distributed training frameworks and
-        <!-- In 2023, I studied the performance of distributed training frameworks such as PyTorch DDP, Horovod, and DeepSpeed. In 2025, I returned to Argonne to  -->
-        work on LLM training on high-performance computing (HPC) platforms.</p>
+<section id="experience">
+<h2>Work Experience</h2>
+    <div class="experience">
+        <div class="exp-logo">
+            <img src="assets/amazon-logo-squid-ink-smile-orange.png" alt="Amazon">
+        </div>
+        <div class="experience-info">
+            <h3>Amazon &middot; Applied Scientist Intern</h3>
+            <p>Research on multi-teacher knowledge distillation and multi-task representation learning.</p>
+            <p>May 2026 - Aug. 2026, Santa Cruz, California, United States</p>
+        </div>
+    </div>
 
-        <p>Before Ph.D., I received my M.S. in Computer Science from the Illinois Institute of Technology (IIT) and a B.S. in Computer Science and Engineering from Nanjing University of Post and Telecommunications (NJUPT).</p>
+    <div class="experience">
+        <div class="exp-logo">
+            <img src="assets/Argonne_cmyk_black.svg" alt="Argonne National Laboratory">
+        </div>
+        <div class="experience-info">
+            <h3>Argonne National Laboratory &middot; Research Intern</h3>
+            <p>Research on Large-scale Foundation Model Training on HPC platforms.</p>
+            <p>May 2025 - Aug. 2025, Lemont, Illinois, United States</p>
+        </div>
+    </div>
 
-        <p style="text-align: center;"><a href="mailto:ichbill27@gmail.com">Email</a> / <a href="https://drive.google.com/file/d/1-5PJpuJKdc0N9kFyMSsABt_nGLzjifuC/view?usp=sharing">CV</a> / <a href="https://scholar.google.com/citations?user=4T76IkgAAAAJ&hl=en">Google Scholar</a> / <a href="https://www.linkedin.com/in/zhenghao-zhao-90ab26172/">LinkedIn</a> / <a href="https://github.com/ichbill">GitHub</a></p>
-
-        <!-- <p><span style="color: red; font-weight: bold;">I am actively exploring 2026 Summer Internship opportunities.</span> Feel free to review my <a href="https://drive.google.com/file/d/16Iq0u4otExQfLnfyxDfqj9LR7pM0l0im/view?usp=sharing">resume</a> here.</p> -->
+    <div class="experience">
+        <div class="exp-logo">
+            <img src="assets/Argonne_cmyk_black.svg" alt="Argonne National Laboratory">
+        </div>
+        <div class="experience-info">
+            <h3>Argonne National Laboratory &middot; Research Intern</h3>
+            <p>Benchmarked distributed training frameworks across multiple deep learning workloads.</p>
+            <p>May 2023 - Aug. 2023, Lemont, Illinois, United States</p>
+        </div>
     </div>
 </section>
 
+<section id="selected-publications" aria-labelledby="selected-publications-title">
+    <h2 id="selected-publications-title">Selected Publications</h2>
+    <div class="publications-container" tabindex="0" role="region" aria-labelledby="selected-publications-title">
+
+    <div class="publication">
+        <img src="assets/LLMCPT.png" alt="Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Gaowen Liu, Zhiling Lan, Yan Yan</p>
+            <p class="publication-venue">Preprint, 2026</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2610.02593" aria-label="Paper: Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/GRAFT.png" alt="GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Chi Zhang, Qingshuang Chen, Yelin Kim</p>
+            <p class="publication-venue">Preprint, 2026</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2610.02597" aria-label="Paper: GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation">Paper</a></p>
+        </div>
+    </div>
+
+
+    <div class="publication">
+        <img src="assets/VideoDD.png" alt="Distill Video Datasets into Images research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Distill Video Datasets into Images</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Haoxuan Wang, Kai Wang, Yuzhang Shang, Yuan Hong, Yan Yan</p>
+            <p class="publication-venue">Preprint, 2025</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2512.14621" aria-label="Paper: Distill Video Datasets into Images">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/NeurIPS2025.png" alt="Efficient Multimodal Dataset Distillation via Generative Models research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Efficient Multimodal Dataset Distillation via Generative Models</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Haoxuan Wang, Junyi Wu, Yuzhang Shang, Gaowen Liu, Yan Yan</p>
+            <p class="publication-venue">Neural Information Processing Systems (<strong>NeurIPS</strong>), 2025</p>
+            <p class="publication-links"><a href="https://www.arxiv.org/abs/2509.15472" aria-label="Paper: Efficient Multimodal Dataset Distillation via Generative Models">Paper</a> | <a href="https://github.com/ichbill/EDGE" aria-label="Code: Efficient Multimodal Dataset Distillation via Generative Models">Code</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/CVPR2025.png" alt="Distilling Long-tailed Datasets research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Distilling Long-tailed Datasets</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao*</u>, Haoxuan Wang*, Yuzhang Shang, Kai Wang, Yan Yan</p>
+            <p class="publication-venue">Computer Vision and Pattern Recognition (<strong>CVPR</strong>), 2025</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2408.14506" aria-label="Paper: Distilling Long-tailed Datasets">Paper</a> | <a href="https://github.com/ichbill/LTDD" aria-label="Code: Distilling Long-tailed Datasets">Code</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/ECCV2024.png" alt="Dataset Quantization with Active Learning based Adaptive Sampling research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Dataset Quantization with Active Learning based Adaptive Sampling</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Yuzhang Shang, Junyi Wu, Yan Yan</p>
+            <p class="publication-venue">European Conference on Computer Vision (<strong>ECCV</strong>), 2024</p>
+            <p class="publication-links"><a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07772.pdf" aria-label="Paper: Dataset Quantization with Active Learning based Adaptive Sampling">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/ICMR2024.jpg" alt="Monocular Expressive 3D Human Reconstruction of Multiple People research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Monocular Expressive 3D Human Reconstruction of Multiple People</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Hao Tang, Joy Wan, Yan Yan</p>
+            <p class="publication-venue">International Conference on Multimedia Retrieval (<strong>ICMR</strong>), 2024</p>
+            <p class="publication-links"><a href="https://dl.acm.org/doi/10.1145/3652583.3658092" aria-label="Paper: Monocular Expressive 3D Human Reconstruction of Multiple People">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/ICPR2024.png" alt="Audio-Visual Navigation with Anti-Backtracking research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Audio-Visual Navigation with Anti-Backtracking</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Hao Tang, Yan Yan</p>
+            <p class="publication-venue">International Conference on Pattern Recognition (<strong>ICPR</strong>), 2024</p>
+            <p class="publication-links"><a href="https://link.springer.com/chapter/10.1007/978-3-031-78456-9_23" aria-label="Paper: Audio-Visual Navigation with Anti-Backtracking">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/ICASSP2024.png" alt="Supplementing Missing Visions via Dialog for Scene Graph Generations research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Supplementing Missing Visions via Dialog for Scene Graph Generations</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao*</u>, Ye Zhu*, Xiaoguang Zhu, Yuzhang Shang, Yan Yan</p>
+            <p class="publication-venue">International Conference on Acoustics, Speech, and Signal Processing (<strong>ICASSP</strong>), 2024</p>
+            <p class="publication-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10446239" aria-label="Paper: Supplementing Missing Visions via Dialog for Scene Graph Generations">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/ISBI2024.jpg" alt="Gated Multi-Scale Attention Transformer For Few-Shot Medical Image Segmentation research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Gated Multi-Scale Attention Transformer For Few-Shot Medical Image Segmentation</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao*</u>, Hao Ding*, Dawen Cai, Yan Yan</p>
+            <p class="publication-venue">IEEE International Symposium on Biomedical Imaging (<strong>ISBI</strong>), 2024</p>
+            <p class="publication-links"><a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10635524" aria-label="Paper: Gated Multi-Scale Attention Transformer For Few-Shot Medical Image Segmentation">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/IJBM2023.png" alt="Machine learning enabled multiplex detection of periodontal pathogens by surface-enhanced Raman spectroscopy research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Machine learning enabled multiplex detection of periodontal pathogens by surface-enhanced Raman spectroscopy</h3>
+            <p class="publication-authors">Rathnayake AC Rathnayake*, <u>Zhenghao Zhao*</u>, Nathan McLaughlin, Wei Li, Yan Yan, Liaohai L Chen, Qian Xie, Christine D Wu, Mathew T Mathew, Rong R Wang</p>
+            <p class="publication-venue">International Journal of Biological Macromolecules, 2024</p>
+            <p class="publication-links"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0141813023056726" aria-label="Paper: Machine learning enabled multiplex detection of periodontal pathogens by surface-enhanced Raman spectroscopy">Paper</a></p>
+        </div>
+    </div>
+    </div>
+    <a class="archive-button" href="https://scholar.google.com/citations?user=4T76IkgAAAAJ&amp;hl=en">View all publications &rarr;</a>
+</section>
+
+
+
 <section id="news">
-    <h2>News</h2>
+<h2>News</h2>
     <div class="news-container">
         <div class="news-item">
+            <time class="date" datetime="2026-10">2026-10</time>
+            <p>First-author paper, "<a href="https://arxiv.org/abs/2610.02593">Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models</a>"" is now available on <a href="https://arxiv.org/abs/2610.02593" style="font-weight: normal;">arXiv</a>.</p>
+        </div>
+        <div class="news-item">
+            <time class="date" datetime="2026-10">2026-10</time>
+            <p>First-author paper, "<a href="https://arxiv.org/abs/2610.02597">GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</a>"" is now available on <a href="https://arxiv.org/abs/2610.02597" style="font-weight: normal;">arXiv</a>.</p>
+        </div>
+        <!-- <div class="news-item">
+            <time class="date" datetime="2026">2026</time>
+            <p>New preprint: <a href="#qsgs">Query-based Submodular Data Selection for Efficient Instruction Tuning (QSGS)</a>.</p>
+        </div> -->
+        <div class="news-item">
+            <time class="date" datetime="2026-08">2026-08</time>
+            <p>Completed my Applied Scientist internship at <strong>Amazon</strong>, developed continual multi-teacher distillation for vision foundation models.</p>
+        </div>
+        <div class="news-item">
             <span class="date">2026-05</span>
-            <p>Begin my internship at <strong>Amazon</strong>!</p>
+            <p>Began my internship at <strong>Amazon</strong>!</p>
         </div>
         <div class="news-item">
             <span class="date">2026-02</span>
@@ -78,7 +372,7 @@
         </div>
         <div class="news-item">
             <span class="date">2025-05</span>
-            <p>Begin my internship at <strong>Argonne National Laboratory</strong>!</p>
+            <p>Began my internship at <strong>Argonne National Laboratory</strong>!</p>
         </div>
         <div class="news-item">
             <span class="date">2025-02</span>
@@ -86,7 +380,7 @@
         </div>
         <div class="news-item">
             <span class="date">2024-10</span>
-            <p>Our paper, "<a href="#publications">SSDL:Sensor-to-Skeleton Diffusion Model with Lipschitz Regularization for Human Activity Recognition</a>" accepted to <strong>MMM 2025</strong>!</p>
+            <p>Our paper, "<a href="https://link.springer.com/chapter/10.1007/978-981-96-2071-5_7">SSDL: Sensor-to-Skeleton Diffusion Model with Lipschitz Regularization for Human Activity Recognition</a>" accepted to <strong>MMM 2025</strong>!</p>
         </div>
         <div class="news-item">
             <span class="date">2024-07</span>
@@ -113,155 +407,75 @@
             <p>First-author paper, "<a href="https://www.sciencedirect.com/science/article/abs/pii/S0141813023056726">Machine learning enabled multiplex detection of periodontal pathogens by surface-enhanced Raman spectroscopy</a>" accepted to the journal <strong>International Journal of Biological Macromolecules</strong>!</p>
         </div>
     </div>
-    
-    <!-- <div class="news-container">
-        <p><span class="date">2024-07</span> One first-author paper about dataset condensation accepted to ECCV 2024!</p>
-        <p><span class="date">2024-06</span> One first-author paper about audio-visual navigation accepted to ICPR 2024!</p>
-        <p><span class="date">2024-04</span> One first-author paper about pose estimation accepted to ICMR 2024 oral!</p>
-        <p><span class="date">2024-02</span> One first-author paper about medical image segmentation accepted to ISBI 2024!</p>
-        <p><span class="date">2023-12</span> One first-author paper about scene graph generation accepted to ICASSP 2024!</p>
-        <p><span class="date">2023-12</span> One first-author paper about machine learning enalbled periodontal pathogens detection accepted to the journal International Journal of Biological Macromolecules!</p>
-    </div> -->
 </section>
 
 
-<section id="experience">
-    <h2>Work Experience</h2>
-    <div class="experience">
-        <div class="exp-logo">
-            <img src="assets/amazon-logo-squid-ink-smile-orange.png" alt="Amazon" style="width: 100px;">
-        </div>
-        <div class="experience-info">
-            <h4>Amazon &middot; Applied Scientist Intern</h4>
-            <p>Research on multi-teacher knowledge distillation and multi-task representation learning.</p>
-            <p>May 2026 - Aug. 2026, Santa Cruz, California, United States</p>
-        </div>
-    </div>
-
-    <div class="experience">
-        <div class="exp-logo">
-            <img src="assets/Argonne_cmyk_black.svg" alt="Argonne National Laboratory">
-        </div>
-        <div class="experience-info">
-            <h4>Argonne National Laboratory &middot; Research Intern</h4>
-            <p>Research on LLM training on HPC platforms.</p>
-            <p>May 2025 - Aug. 2025, Lemont, Illinois, United States</p>
-        </div>
-    </div>
-
-    <div class="experience">
-        <div class="exp-logo">
-            <img src="assets/Argonne_cmyk_black.svg" alt="Argonne National Laboratory">
-        </div>
-        <div class="experience-info">
-            <h4>Argonne National Laboratory &middot; Research Intern</h4>
-            <p>Research on distributed training frameworks.</p>
-            <p>May 2023 - Aug. 2023, Lemont, Illinois, United States</p>
-        </div>
-    </div>
-</section>
-
-<section id="publications">
-    <h2>Selected Publications</h2>
-    <div class="publications-container">
-    <div class="publication">
-        <img src="assets/VideoDD.png" alt="NeurIPS 2025">
-        <div class="publication-info">
-            <h4>Distill Video Datasets into Images</h4>
-            <p><u>Zhenghao Zhao</u>, Haoxuan Wang, Kai Wang, Yuzhang Shang, Yuan Hong, Yan Yan</p>
-            <p>[<a href="https://arxiv.org/abs/2512.14621">PDF</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/NeurIPS2025.png" alt="NeurIPS 2025">
-        <div class="publication-info">
-            <h4>Efficient Multimodal Dataset Distillation via Generative Models</h4>
-            <p><u>Zhenghao Zhao</u>, Haoxuan Wang, Junyi Wu, Yuzhang Shang, Gaowen Liu, Yan Yan</p>
-            <p>Neural Information Processing Systems (NeurIPS), 2025</p>
-            <p>[<a href="https://www.arxiv.org/abs/2509.15472">PDF</a>] [<a href="https://github.com/ichbill/EDGE">Code</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/CVPR2025.png" alt="CVPR 2025">
-        <div class="publication-info">
-            <h4>Distilling Long-tailed Datasets</h4>
-            <p><u>Zhenghao Zhao*</u>, Haoxuan Wang*, Yuzhang Shang, Kai Wang, Yan Yan</p>
-            <p>Computer Vision and Pattern Recognition (CVPR), 2025</p>
-            <p>[<a href="https://arxiv.org/abs/2408.14506">PDF</a>] [<a href="https://github.com/ichbill/LTDD">Code</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/ECCV2024.png" alt="ECCV 2024">
-        <div class="publication-info">
-            <h4>Dataset Quantization with Active Learning based Adaptive Sampling</h4>
-            <p><u>Zhenghao Zhao</u>, Yuzhang Shang, Junyi Wu, Yan Yan</p>
-            <p>European Conference on Computer Vision (ECCV), 2024</p>
-            <p>[<a href="https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07772.pdf">PDF</a>]</p>
-            <!-- <a href="https://github.com/ichbill/DQAS" class="apple-style-button">Code</a> -->
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/ICMR2024.jpg" alt="ICMR 2024">
-        <div class="publication-info">
-            <h4>Monocular Expressive 3D Human Reconstruction of Multiple People</h4>
-            <!-- <p>Zhenghao Zhao, Hao Tang, Joy Wan, Yan Yan</p> -->
-            <p><u>Zhenghao Zhao</u>, Hao Tang, Joy Wan, Yan Yan</p>
-            <!-- <p><strong>Zhenghao Zhao</strong>, Hao Tang, Joy Wan, Yan Yan</p> -->
-            <!-- <p><u><strong>Zhenghao Zhao</strong></u>, Hao Tang, Joy Wan, Yan Yan</p> -->
-            <p>International Conference on Multimedia Retrieval (ICMR), 2024</p>
-            <p>[<a href="https://dl.acm.org/doi/10.1145/3652583.3658092">PDF</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/ICPR2024.png" alt="ICPR 2024">
-        <div class="publication-info">
-            <h4>Audio-Visual Navigation with Anti-Backtracking</h4>
-            <p><u>Zhenghao Zhao</u>, Hao Tang, Yan Yan</p>
-            <p>International Conference on Pattern Recognition (ICPR), 2024</p>
-            <p>[<a href="https://link.springer.com/chapter/10.1007/978-3-031-78456-9_23">PDF</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/ICASSP2024.png" alt="ICASSP 2024">
-        <div class="publication-info">
-            <h4>Supplementing Missing Visions via Dialog for Scene Graph Generations</h4>
-            <p><u>Zhenghao Zhao*</u>, Ye Zhu*, Xiaoguang Zhu, Yuzhang Shang, Yan Yan</p>
-            <p>International Conference on Acoustics, Speech, and Signal Processing (ICASSP), 2024</p>
-            <p>[<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=10446239">PDF</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/ISBI2024.jpg" alt="ISBI 2024">
-        <div class="publication-info">
-            <h4>Gated Multi-Scale Attention Transformer For Few-Shot Medical Image Segmentation</h4>
-            <p><u>Zhenghao Zhao*</u>, Hao Ding*, Dawen Cai, Yan Yan</p>
-            <p>IEEE International Symposium on Biomedical Imaging (ISBI), 2024</p>
-            <p>[<a href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10635524">PDF</a>]</p>
-        </div>
-    </div>
-
-    <div class="publication">
-        <img src="assets/IJBM2023.png" alt="IJBM 2023">
-        <div class="publication-info">
-            <h4>Machine learning enabled multiplex detection of periodontal pathogens by surface-enhanced Raman spectroscopy</h4>
-            <p>Rathnayake AC Rathnayake*, <u>Zhenghao Zhao*</u>, Nathan McLaughlin, Wei Li, Yan Yan, Liaohai L Chen, Qian Xie, Christine D Wu, Mathew T Mathew, Rong R Wang</p>
-            <p>International Journal of Biological Macromolecules, 2024</p>
-            <p>[<a href="https://www.sciencedirect.com/science/article/abs/pii/S0141813023056726">PDF</a>]</p>
-        </div>
-    </div>
-    </div>
-
-</section>
+<!-- <section id="service" aria-labelledby="service-title">
+    <h2 id="service-title">Service and Talks</h2>
+    <ul class="service-list">
+        <li><strong>Reviewer / Program Committee:</strong> ICLR 2026–2027; CVPR 2025–2026; NeurIPS 2025–2026; ECCV 2024; ICMR 2025–2026; VOCVALC 2023.</li>
+        <li><strong>Local Co-Chair:</strong> ICMR 2025.</li>
+        <li><strong>Lightning Talk:</strong> “Distilling Long-tailed Datasets,” Midwest Machine Learning Symposium, June 2025.</li>
+    </ul>
+</section> -->
+</main>
 
 <footer>
     <p>Copyright © 2024 Zhenghao Zhao (赵政豪)</p>
 </footer>
+<script>
+    (() => {
+        const publicationWindow = document.querySelector('#selected-publications .publications-container');
+        if (!publicationWindow) return;
+        const papers = Array.from(publicationWindow.children)
+            .filter(element => element.classList.contains('publication'))
+            .slice(0, 5);
+
+        function fitPublicationWindow() {
+            if (!papers.length) {
+                publicationWindow.style.height = 'auto';
+                return;
+            }
+            const first = papers[0].getBoundingClientRect();
+            const last = papers[papers.length - 1].getBoundingClientRect();
+            const styles = getComputedStyle(publicationWindow);
+            const insets = ['paddingTop', 'paddingBottom', 'borderTopWidth', 'borderBottomWidth']
+                .reduce((total, property) => total + (parseFloat(styles[property]) || 0), 0);
+            const height = `${Math.ceil(last.bottom - first.top + insets)}px`;
+            if (publicationWindow.style.height !== height) publicationWindow.style.height = height;
+        }
+
+        let fitScheduled = false;
+        function schedulePublicationFit() {
+            if (fitScheduled) return;
+            fitScheduled = true;
+            requestAnimationFrame(() => {
+                fitScheduled = false;
+                fitPublicationWindow();
+            });
+        }
+
+        fitPublicationWindow();
+        window.addEventListener('resize', schedulePublicationFit);
+        window.addEventListener('load', schedulePublicationFit);
+        if (document.fonts) document.fonts.ready.then(schedulePublicationFit);
+        if (typeof ResizeObserver !== 'undefined') {
+            const observer = new ResizeObserver(schedulePublicationFit);
+            observer.observe(publicationWindow);
+            papers.forEach(paper => observer.observe(paper));
+        }
+    })();
+</script>
+<script>
+    const publicationArchive = document.getElementById('publication-archive');
+    function revealPublications() {
+        if (['#publications', '#qsgs'].includes(window.location.hash)) publicationArchive.open = true;
+    }
+    document.querySelectorAll('a[href="#publications"], a[href="#qsgs"]').forEach(link => {
+        link.addEventListener('click', () => { publicationArchive.open = true; });
+    });
+    window.addEventListener('hashchange', revealPublications);
+    revealPublications();
+</script>
 </body>
 </html>
