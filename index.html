@@ -32,6 +32,11 @@
         .bio-content { padding: 0; }
         .bio-content p:first-of-type { margin-top: 0; }
         .bio-photo { width: 190px; margin: 0 0 20px 28px; }
+        .bio-highlights { clear: both; margin-top: 22px; padding-top: 18px; border-top: 1px solid #dce4ec; }
+        .bio-highlights h3 { margin: 0 0 12px; font-size: 1.05rem; color: #18334e; }
+        .bio-highlights ul { margin: 0; padding-left: 20px; }
+        .bio-highlights li { margin: 8px 0; line-height: 1.55; }
+        .bio-highlights li:last-child { margin-bottom: 0; }
         .profile-links { clear: both; display: flex; flex-wrap: wrap; gap: 10px 22px; justify-content: center; margin: 24px 0 0; padding-top: 16px; border-top: 1px solid #dce4ec; }
         .archive-button { display: inline-block; margin-top: 24px; padding: 10px 18px; border: 1px solid #145e9e; border-radius: 6px; font-weight: 600; }
         .experience { align-items: flex-start; gap: 24px; margin: 24px 0; }
@@ -151,10 +156,17 @@
     <h2 id="bio-title">Bio</h2>
     <div class="bio-content">
         <img src="assets/ZhenghaoZhao_1.jpeg" alt="Portrait of Zhenghao Zhao" class="bio-photo">
-        <p>I am a last year Ph.D. candidate in Computer Science at the <strong>University of Illinois Chicago</strong>, advised by Prof. <a href="https://tomyan555.github.io">Yan Yan</a>. My research focuses on <strong>data efficient foundation model training</strong>. I develop methods for selecting, synthesizing, and distilling training data to improve model capabilities while reducing data and compute requirements.</p>
-        <p>My work spans large language models, multimodal foundation models, and computer vision, with growing applications to embodied AI. More broadly, I am interested in understanding what data foundation models need, how that data should be constructed and organized, and how models can learn from it efficiently at scale.</p>
-        <p>I have also worked on foundation model distillation at <strong>Amazon</strong> and large-scale distributed training at <strong>Argonne National Laboratory</strong>, connecting data-centric algorithms with large-scale model training.</p>
-        <p>Before my Ph.D., I received my M.S. in Computer Science from the Illinois Institute of Technology and a B.S. in Computer Science and Engineering from Nanjing University of Post and Telecommunications.</p>
+        <p>I am a final-year Ph.D. candidate in Computer Science at the <strong>University of Illinois Chicago</strong> (advised by Prof. <a href="https://tomyan555.github.io">Yan Yan</a>, expected May 2027), specializing in <strong>efficient foundation model training</strong>. I build scalable algorithms and distributed training pipelines that reduce token budgets, data curation costs, and model consolidation overhead across LLMs, vision and multimodal foundation models, and embodied AI.</p>
+        <p>As an <strong>Applied Scientist Intern</strong> at <strong>Amazon</strong> (Summer 2026), I developed <a href="https://arxiv.org/abs/2610.02597">GRAFT</a> (ICLR 2027), a continual multi-teacher distillation framework that consolidates specialized vision and multimodal teachers into one extensible foundation model. At <strong>Argonne National Laboratory</strong> (Summer 2023, Summer 2025), I investigated and benchmarked multi-node distributed training pipelines for vision and language models.</p>
+        <p>My work includes first-author publications at <strong>ICLR, NeurIPS, CVPR, and ECCV</strong>. Prior to UIC, I earned an M.S. in Computer Science from the Illinois Institute of Technology and a B.S. in Computer Science and Engineering from Nanjing University of Posts and Telecommunications.</p>
+        <div class="bio-highlights">
+            <h3>Selected Impact &amp; Technical Focus</h3>
+            <ul>
+                <li><i>LLM Post-Training &amp; Continual Pre-Training:</i> Submodular data selection methods that match full-data instruction tuning with a 0.5% data budget (<a href="https://arxiv.org/abs/2611.04059">ICLR 2027</a>) and deliver 10&times; token efficiency over replay baselines in continual pre-training (<a href="https://arxiv.org/abs/2610.02593">arXiv</a>).</li>
+                <li><i>Multimodal Compression &amp; Synthetic Data:</i> Generative multimodal dataset distillation with 18&times; faster processing (<a href="https://www.arxiv.org/abs/2509.15472">NeurIPS 2025</a>), long-tailed distillation matching full-dataset accuracy with 5% synthetic data (<a href="https://arxiv.org/abs/2408.14506">CVPR 2025</a>), and video dataset distillation (<a href="https://arxiv.org/abs/2512.14621">arXiv</a>).</li>
+                <li><i>Model Consolidation &amp; Continual Distillation:</i> Designed GRAFT distillation pipeline (<a href="https://arxiv.org/abs/2610.02597"> ICLR 2027</a>) to distill heterogeneous 2D, 3D, and vision-language representations into a single unified encoder while preserving previously acquired capabilities.</li>
+            </ul>
+        </div>
         <!-- <p class="profile-links">
             <a href="assets/Resume_Zhenghao_Zhao.pdf">Resume</a>
             <a href="https://drive.google.com/file/d/1-5PJpuJKdc0N9kFyMSsABt_nGLzjifuC/view?usp=sharing">Full CV</a>
@@ -164,8 +176,30 @@
             <a href="mailto:ichbill27@gmail.com">Email</a>
         </p> -->
     </div>
-    <p class="recruiting">I am seeking <strong>Research Scientist opportunities starting in 2027</strong>.</p>
+    <p class="recruiting">I am seeking full-time <strong>Research Scientist</strong> and <strong>Applied Scientist</strong> opportunities starting in <strong>May 2027</strong>.</p>
 </section>
+
+<!-- Archived Bio (with Robotics / Embodied AI focus) for future use:
+<section id="bio" aria-labelledby="bio-title">
+    <h2 id="bio-title">Bio</h2>
+    <div class="bio-content">
+        <img src="assets/ZhenghaoZhao_1.jpeg" alt="Portrait of Zhenghao Zhao" class="bio-photo">
+        <p>I am a final-year Ph.D. candidate in Computer Science at the <strong>University of Illinois Chicago</strong> (advised by Prof. <a href="https://tomyan555.github.io">Yan Yan</a>, expected May 2027), specializing in <strong>efficient foundation model training</strong>. I build scalable algorithms and training pipelines that cut data collection costs, training tokens, and multi-model consolidation overhead across LLMs, multimodal models, and Vision-Language-Action (VLA) robotics.</p>
+        <p>Across internships at <strong>Amazon</strong> and <strong>Argonne National Laboratory</strong>, I have translated research into scalable model training and distillation pipelines. As an <strong>Applied Scientist Intern</strong> at <strong>Amazon</strong> (Summer 2026), I developed <a href="https://arxiv.org/abs/2610.02597">GRAFT</a> (<strong>ICLR 2027</strong>), a continual multi-teacher distillation framework that integrates heterogeneous 2D, 3D, and vision-language models into a single extensible encoder. At <strong>Argonne National Laboratory</strong> (2023, 2025), I built and benchmarked <strong>PyTorch FSDP</strong>, <strong>tensor parallelism</strong>, and <strong>DeepSpeed ZeRO-3</strong> pipelines for vision and language models, scaling training to <strong>64 compute nodes</strong> on the <strong>Aurora</strong> supercomputer.</p>
+        <p>My work includes first-author publications at <strong>ICLR, NeurIPS, CVPR, and ECCV</strong>, and recognition as a <strong>NeurIPS 2026 Top Reviewer</strong>. Prior to UIC, I earned an M.S. in Computer Science from the <strong>Illinois Institute of Technology</strong> and a B.S. in Computer Science and Engineering from <strong>Nanjing University of Posts and Telecommunications</strong>.</p>
+        <div class="bio-highlights">
+            <h3>Selected Impact &amp; Technical Stack</h3>
+            <ul>
+                <li><strong>LLM Post-Training &amp; Continual Pre-Training:</strong> Submodular data selection methods that match full-data instruction tuning with a <strong>0.5% data budget</strong> (<a href="https://arxiv.org/abs/2611.04059">ICLR 2027</a>) and deliver <strong>10&times; token efficiency</strong> over replay baselines in continual pre-training (<a href="https://arxiv.org/abs/2610.02593">arXiv</a>).</li>
+                <li><strong>Multimodal Compression &amp; Synthetic Data:</strong> Generative multimodal dataset distillation with <strong>18&times; faster</strong> processing (<a href="https://www.arxiv.org/abs/2509.15472">NeurIPS 2025</a>), long-tailed distillation matching full-dataset accuracy with <strong>5% synthetic data</strong> (<a href="https://arxiv.org/abs/2408.14506">CVPR 2025</a>), and video-to-image distillation achieving up to <strong>5.3% higher accuracy</strong> (<a href="https://arxiv.org/abs/2512.14621">arXiv</a>).</li>
+                <li><strong>Embodied AI &amp; Robotics:</strong> <strong>Franka robotic arm</strong> setup and demonstration collection, alongside trajectory retrieval methods that reduce task-specific data collection for <strong>VLA fine-tuning</strong>.</li>
+                <li><strong>Training Systems &amp; Frameworks:</strong> Multi-GPU and multi-node distributed training with <strong>PyTorch, FSDP, DeepSpeed ZeRO-3, DDP, tensor parallelism, TorchTitan, Hugging Face Transformers, and Diffusers</strong>.</li>
+            </ul>
+        </div>
+    </div>
+    <p class="recruiting">I am seeking full-time <strong>Research Scientist</strong> and <strong>Applied Scientist</strong> opportunities starting in <strong>May 2027</strong>.</p>
+</section>
+-->
 
 <section id="experience">
 <h2>Work Experience</h2>
@@ -208,6 +242,26 @@
     <div class="publications-container" tabindex="0" role="region" aria-labelledby="selected-publications-title">
 
     <div class="publication">
+        <img src="assets/GRAFT.png" alt="GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Chi Zhang, Qingshuang Chen, Yelin Kim</p>
+            <p class="publication-venue">International Conference on Learning Representations (<strong>ICLR</strong>), 2027</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2610.02597" aria-label="Paper: GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
+        <img src="assets/QSGS.png" alt="Query-based Submodular Data Selection for Efficient Instruction Tuning research overview" loading="lazy">
+        <div class="publication-info">
+            <h3>Query-based Submodular Data Selection for Efficient Instruction Tuning</h3>
+            <p class="publication-authors"><u>Zhenghao Zhao</u>, Yasutomo Kawanishi, Huihuo Zheng, Michael E. Papka, Yan Yan</p>
+            <p class="publication-venue">International Conference on Learning Representations (<strong>ICLR</strong>), 2027</p>
+            <p class="publication-links"><a href="https://arxiv.org/abs/2611.04059" aria-label="Paper: Query-based Submodular Data Selection for Efficient Instruction Tuning">Paper</a></p>
+        </div>
+    </div>
+
+    <div class="publication">
         <img src="assets/LLMCPT.png" alt="Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models research overview" loading="lazy">
         <div class="publication-info">
             <h3>Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models</h3>
@@ -216,17 +270,6 @@
             <p class="publication-links"><a href="https://arxiv.org/abs/2610.02593" aria-label="Paper: Fisher-Guided Submodular Data Selection for Continual Pre-Training of Large Language Models">Paper</a></p>
         </div>
     </div>
-
-    <div class="publication">
-        <img src="assets/GRAFT.png" alt="GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation research overview" loading="lazy">
-        <div class="publication-info">
-            <h3>GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</h3>
-            <p class="publication-authors"><u>Zhenghao Zhao</u>, Chi Zhang, Qingshuang Chen, Yelin Kim</p>
-            <p class="publication-venue">Preprint, 2026</p>
-            <p class="publication-links"><a href="https://arxiv.org/abs/2610.02597" aria-label="Paper: GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation">Paper</a></p>
-        </div>
-    </div>
-
 
     <div class="publication">
         <img src="assets/VideoDD.png" alt="Distill Video Datasets into Images research overview" loading="lazy">
@@ -327,6 +370,14 @@
 <h2>News</h2>
     <div class="news-container">
         <div class="news-item">
+            <time class="date" datetime="2026-12">2026-12</time>
+            <p>First-author paper, "<a href="https://arxiv.org/abs/2610.02597">GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</a>" accepted to <strong>ICLR 2027</strong>!</p>
+        </div>
+        <div class="news-item">
+            <time class="date" datetime="2026-12">2026-12</time>
+            <p>First-author paper, "<a href="https://arxiv.org/abs/2611.04059">Query-based Submodular Data Selection for Efficient Instruction Tuning</a>" accepted to <strong>ICLR 2027</strong>!</p>
+        </div>
+        <div class="news-item">
             <time class="date" datetime="2026-10">2026-10</time>
             <p>Recognized as a <strong>Top Reviewer</strong> for <strong>NeurIPS 2026</strong>!</p>
         </div>
@@ -338,10 +389,6 @@
             <time class="date" datetime="2026-10">2026-10</time>
             <p>First-author paper, "<a href="https://arxiv.org/abs/2610.02597">GRAFT: Growing Agglomerative Foundation Models via Continual Teacher Distillation</a>"" is now available on <a href="https://arxiv.org/abs/2610.02597" style="font-weight: normal;">arXiv</a>.</p>
         </div>
-        <!-- <div class="news-item">
-            <time class="date" datetime="2026">2026</time>
-            <p>New preprint: <a href="#qsgs">Query-based Submodular Data Selection for Efficient Instruction Tuning (QSGS)</a>.</p>
-        </div> -->
         <div class="news-item">
             <time class="date" datetime="2026-08">2026-08</time>
             <p>Completed my Applied Scientist internship at <strong>Amazon</strong>, developed continual multi-teacher distillation for vision foundation models.</p>
